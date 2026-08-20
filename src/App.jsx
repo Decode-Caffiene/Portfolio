@@ -17,6 +17,7 @@ import groceryImg from "./assets/grocery.png";
 import taskyImg from "./assets/tasky.png";
 import resumeImg from "./assets/resume.png";
 import workflowImg from "./assets/worflow.png";
+import yatrigoImg from "./assets/Yatrigo.png";
 import "./App.css";
 
 /* ─── IMAGE MODAL COMPONENT ─────────────────────────────────────────── */
@@ -81,7 +82,6 @@ const Loader = ({ isLoading }) => {
   );
 };
 
-
 /* ─── Inline LinkedIn SVG ─────────────────────────────────────────── */
 const LinkedInIcon = ({ size = 18, className }) => (
   <svg
@@ -145,7 +145,7 @@ const socialLinks = {
   facebook: "https://www.facebook.com/ishan.awasthi.353",
   github: "https://github.com/Decode-Caffiene",
   linkedin: "https://www.linkedin.com/in/ishan-awasthi-82a3203a3/",
-  instagram:"https://www.instagram.com/ishan_awasthi042/"
+  instagram: "https://www.instagram.com/ishan_awasthi042/",
 };
 
 const webDeveloperSkills = [
@@ -160,26 +160,34 @@ const webDeveloperSkills = [
   "Node.js",
   "Express",
   "MongoDB",
- "MySQL",
+  "MySQL",
   "RESTful APIs",
   "GraphQL",
   "Git & GitHub",
   "Docker",
- 
+
   "Redux",
-  
- 
+
   "Vite",
- 
+
   "Responsive Design",
   "Web Performance",
- 
- 
+
   "Agile",
- 
 ];
 
 const projects = [
+  {
+    title: "Yatrigo",
+    description:
+      "An AI Travel Planner that generates personalized travel itineraries based on user preferences and interests and communicate with people around the world.",
+    stack: "Mongodb,Express,Nodejs, Python, NextJS",
+    live_link:
+      "https://yatrigo-an-ai-travel-planner-production-59fd.up.railway.app/login",
+    link: "https://github.com/Decode-Caffiene/Yatrigo--An-AI-travel-planner-",
+    image: yatrigoImg,
+  },
+
   {
     title: "Workflow360",
     description: "Hybrid employment and freelancer management system",
@@ -189,22 +197,25 @@ const projects = [
   },
   {
     title: "TaskManagerTools",
-    description: "Task Manager Tools for efficient task management and organization",
+    description:
+      "Task Manager Tools for efficient task management and organization",
     stack: "MERN Stack",
     link: "https://github.com/Decode-Caffiene/TaskManagerTools",
     image: taskyImg,
   },
   {
     title: "Resume Builder",
-    description: "A powerful resume builder application to create professional resumes",
+    description:
+      "A powerful resume builder application to create professional resumes",
     stack: "MERN Stack",
     link: "https://github.com/Decode-Caffiene/Resume-Builder",
     image: resumeImg,
   },
- 
+
   {
     title: "Grocery Management System",
-    description: "Complete grocery management system for inventory and sales tracking",
+    description:
+      "Complete grocery management system for inventory and sales tracking",
     stack: "MERN Stack",
     link: "https://github.com/Decode-Caffiene/Grocery-management-system",
     image: groceryImg,
@@ -236,8 +247,7 @@ export default function Portfolio() {
   }, []);
 
   useEffect(() => {
-    const onMouse = (e) =>
-      setCursorPos({ x: e.clientX, y: e.clientY });
+    const onMouse = (e) => setCursorPos({ x: e.clientX, y: e.clientY });
 
     window.addEventListener("mousemove", onMouse);
     return () => window.removeEventListener("mousemove", onMouse);
@@ -268,7 +278,10 @@ export default function Portfolio() {
   return (
     <>
       <Loader isLoading={isLoading} />
-      <ImageModal image={selectedImage} onClose={() => setSelectedImage(null)} />
+      <ImageModal
+        image={selectedImage}
+        onClose={() => setSelectedImage(null)}
+      />
 
       {/* Cursor */}
       <div
@@ -280,7 +293,7 @@ export default function Portfolio() {
       <nav className={`nav-bar${scrolled ? " scrolled" : ""}`}>
         <div className="nav-inner">
           <a href="#home" className="nav-logo">
-           Shrey Awasthi
+            Shrey Awasthi
           </a>
 
           <ul className="nav-links">
@@ -291,13 +304,20 @@ export default function Portfolio() {
             ))}
           </ul>
 
-          <a href="/resume.pdf" target="_blank" rel="noreferrer" className="nav-resume-btn">
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="nav-resume-btn"
+          >
             Resume
           </a>
 
           <button
             type="button"
-            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? <X /> : <Menu />}
@@ -334,7 +354,6 @@ export default function Portfolio() {
                   1000,
                   "Bonjour, je suis Shrey Awasthi",
                   1000,
-                 
                 ]}
                 wrapper="span"
                 cursor={true}
@@ -342,7 +361,12 @@ export default function Portfolio() {
                 style={{ display: "inline-block" }}
               />
             </h1>
-            <p>Passionate Full Stack Developer specializing in the MERN stack with hands-on experience in building dynamic web applications. Skilled in developing both frontend and backend solutions to create seamless user experiences.</p>
+            <p>
+              Passionate Full Stack Developer specializing in the MERN stack
+              with hands-on experience in building dynamic web applications.
+              Skilled in developing both frontend and backend solutions to
+              create seamless user experiences.
+            </p>
 
             <div className="hero-actions">
               <a href="#contact">Let's Connect</a>
@@ -359,8 +383,7 @@ export default function Portfolio() {
       <section id="skills" className="section">
         <div className="section-inner">
           <div className="section-heading">
-            <span>
-              Skills</span>
+            <span>Skills</span>
             <h2>What I build with</h2>
           </div>
         </div>
@@ -386,14 +409,16 @@ export default function Portfolio() {
         <div className="section-inner">
           <div className="section-heading">
             <span>Projects</span>
-           
           </div>
 
           <div className="projects-grid">
             {projects.map((project) => (
               <article className="project-card" key={project.title}>
                 {project.image && (
-                  <div className="project-image" onClick={() => setSelectedImage(project.image)}>
+                  <div
+                    className="project-image"
+                    onClick={() => setSelectedImage(project.image)}
+                  >
                     <img src={project.image} alt={project.title} />
                   </div>
                 )}
@@ -403,20 +428,32 @@ export default function Portfolio() {
                     <h3>{project.title}</h3>
                   </div>
                   <p>{project.description}</p>
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="project-github-btn"
-                  >
-                    View on GitHub <ArrowUpRight size={16} />
-                  </a>
+                  <div className="project-actions">
+                    {project.live_link && (
+                      <a
+                        href={project.live_link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-live-btn"
+                      >
+                        Live Project <ArrowUpRight size={16} />
+                      </a>
+                    )}
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-github-btn"
+                      >
+                        View on GitHub <ArrowUpRight size={16} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
           </div>
-
-
         </div>
       </section>
 
@@ -459,7 +496,7 @@ export default function Portfolio() {
                 <FacebookIcon />
               </a>
 
-                <a
+              <a
                 href={socialLinks.instagram}
                 aria-label="Instagram profile"
                 target="_blank"

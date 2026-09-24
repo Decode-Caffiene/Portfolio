@@ -182,8 +182,7 @@ const projects = [
     description:
       "An AI Travel Planner that generates personalized travel itineraries based on user preferences and interests and communicate with people around the world.",
     stack: "Mongodb,Express,Nodejs, Python, NextJS",
-    live_link:
-      "https://yatrigo-an-ai-travel-planner-production-59fd.up.railway.app/login",
+   
     link: "https://github.com/Decode-Caffiene/Yatrigo--An-AI-travel-planner-",
     image: yatrigoImg,
   },
